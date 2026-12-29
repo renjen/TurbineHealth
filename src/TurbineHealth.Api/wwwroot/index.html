@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turbine Health Monitor</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header>
+    <h1>Turbine Health Monitor</h1>
+    <p class="note">
+      Simulated jet engine data (NASA C-MAPSS FD001, 100 engines run until failure).
+      Not real Solar Turbines equipment data.
+    </p>
+  </header>
+
+  <section class="controls">
+    <label for="asOf">As of cycle: <strong id="asOfLabel">–</strong></label>
+    <input id="asOf" type="range" min="1" max="1" value="1">
+    <span class="hint">Statuses only use data up to this cycle.</span>
+  </section>
+
+  <section id="summary" class="summary" aria-live="polite"></section>
+
+  <main>
+    <section class="panel">
+      <h2>Engines</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Engine</th>
+              <th>Status</th>
+              <th class="num" title="Standard deviations from baseline">Sensor 4 z</th>
+              <th class="num" title="Standard deviations from baseline">Sensor 11 z</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="engineRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="chartTitle">Click an engine to see its sensors</h2>
+      <p id="chartSubtitle" class="note"></p>
+      <div class="chart-box"><canvas id="chartSensor4" aria-label="Sensor 4 chart"></canvas></div>
+      <div class="chart-box"><canvas id="chartSensor11" aria-label="Sensor 11 chart"></canvas></div>
+    </section>
+  </main>
+
+  <p id="error" class="error" hidden></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"
+          integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS"
+          crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
